@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluentUI Web Components</title>
+  <script type="module" src="./index.ts"></script>
+</head>
+<body>
+
+<div class="section">
+  <fluent-button appearance="primary">Hello</fluent-button>
+</div>
+
+<div class="section">
+  <fluent-menu>
+    <fluent-menu-button slot="trigger">Toggle Menu</fluent-menu-button>
+    <fluent-menu-list>
+      <fluent-menu-item>Item 1</fluent-menu-item>
+      <fluent-menu-item>Item 2</fluent-menu-item>
+      <fluent-menu-item>Item 3</fluent-menu-item>
+      <fluent-menu-item>Item 4</fluent-menu-item>
+    </fluent-menu-list>
+  </fluent-menu>
+</div>
+
+<div>
+  <fluent-link href="#" id="idHover">Hover me</fluent-link>
+  <fluent-tooltip anchor="idHover" positioning="after-bottom">
+    Really long tooltip content goes here. lorem ipsum dolor sit amet.
+  </fluent-tooltip>
+</div>
+
+<!-- Dialog -->
+<div>
+  <fluent-button id="myDialogButton" onclick="ShowDialog()"
+    >Open Dialog</fluent-button
+  >
+  <fluent-dialog id="myDialog" type="modal">
+    <fluent-dialog-body>
+      <div slot="title">Default Dialog</div>
+      <p>Press ESC to close the dialog.</p>
+    </fluent-dialog-body>
+  </fluent-dialog>
+</div>
+
+<script>
+  const myDialog = document.getElementById('myDialog');
+
+  myDialog.addEventListener('toggle', (event) => {
+    console.log('toggle', event.detail);
+  });
+
+  myDialog.addEventListener('beforetoggle', (event) => {
+    console.log('beforetoggle', event.detail);
+  });
+
+  function ShowDialog() {
+    myDialog.show();
+  }
+</script>
+
+<fluent-tree size="medium" appearance="subtle">
+  <fluent-tree-item>
+    Item 1
+    <fluent-tree-item>
+      <span slot="start">
+        <svg
+          fill="currentColor"
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14.5 3A2.5 2.5 0 0117 5.5v9a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 013 14.5v-9A2.5 2.5 0 015.5 3h9zm0 1h-9C4.67 4 4 4.67 4 5.5v9c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5zM7 11a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zM7 7a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </span>
+      Item 1-1
+    </fluent-tree-item>
+    <fluent-tree-item>
+      Item 1-2
+      <span slot="end">
+        <svg
+          fill="currentColor"
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14.5 3A2.5 2.5 0 0117 5.5v9a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 013 14.5v-9A2.5 2.5 0 015.5 3h9zm0 1h-9C4.67 4 4 4.67 4 5.5v9c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5zM7 11a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zM7 7a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </span>
+    </fluent-tree-item>
+    <fluent-tree-item>
+      <span slot="start">
+        <svg
+          fill="currentColor"
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14.5 3A2.5 2.5 0 0117 5.5v9a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 013 14.5v-9A2.5 2.5 0 015.5 3h9zm0 1h-9C4.67 4 4 4.67 4 5.5v9c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5zM7 11a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zM7 7a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </span>
+      Item 1-3
+      <span slot="end">
+        <svg
+          fill="currentColor"
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14.5 3A2.5 2.5 0 0117 5.5v9a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 013 14.5v-9A2.5 2.5 0 015.5 3h9zm0 1h-9C4.67 4 4 4.67 4 5.5v9c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5zM7 11a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zM7 7a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2zm3 0a1 1 0 110 2 1 1 0 010-2z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </span>
+    </fluent-tree-item>
+  </fluent-tree-item>
+  <fluent-tree-item expanded>
+    Item 2
+    <svg
+      slot="aside"
+      fill="red"
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8.2 8.83a.2.2 0 0 1-.4 0l-.86-4.56a1.07 1.07 0 1 1 2.12 0L8.2 8.83ZM8 2a2.07 2.07 0 0 0-2.04 2.46l.86 4.56a1.2 1.2 0 0 0 2.36 0l.86-4.56A2.07 2.07 0 0 0 8 2Zm0 11a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Zm0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"
+        fill="red"
+      ></path>
+    </svg>
+    <fluent-tree-item expanded>
+      Item 2-1
+      <fluent-tree-item>
+        Item 2-1-1
+        <fluent-tree-item>Item 2-1-1-1</fluent-tree-item>
+        <fluent-tree-item>Item 2-1-1-1</fluent-tree-item>
+      </fluent-tree-item>
+      <fluent-tree-item>Item 2-1-2</fluent-tree-item>
+    </fluent-tree-item>
+    <fluent-tree-item>Item 2-2</fluent-tree-item>
+    <fluent-tree-item>Item 2-3</fluent-tree-item>
+  </fluent-tree-item>
+</fluent-tree>
+
+</body>
+</html>
