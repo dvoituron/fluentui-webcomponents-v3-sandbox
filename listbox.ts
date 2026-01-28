@@ -27,11 +27,6 @@ export namespace Microsoft.FluentUI.Blazor.Components.ListBoxContainer {
       this.listbox = element;
       this.listbox.addEventListener("keydown", this.keydownHandler);
 
-      const firstItem = this.firstItem();
-      if (firstItem) {
-        firstItem.tabIndex = 0;
-      }
-
       // Set initial selected options based on the current state
       setTimeout(() => {
         this.refresh(true);
@@ -56,6 +51,15 @@ export namespace Microsoft.FluentUI.Blazor.Components.ListBoxContainer {
           const option = this.listbox.options[i];
           option.multiple = true;
           option.selected = selectedIds.find(id => id === option.id) !== undefined;
+        }
+      }
+
+      // Set the tabIndex="0" to the first item, if not already yet on another item
+      const existingTabItem = this.listbox.querySelector('fluent-option[tabindex="0"]');
+      if (!existingTabItem) {
+        const firstItem = this.listbox.querySelector('fluent-option') as FluentUIComponents.DropdownOption | null;
+        if (firstItem) {
+          firstItem.tabIndex = 0;
         }
       }
     }
@@ -112,14 +116,6 @@ export namespace Microsoft.FluentUI.Blazor.Components.ListBoxContainer {
      */
     private hasItems = (): boolean => {
       return this.listbox.querySelectorAll('fluent-option') !== null;
-    }
-
-    /**
-     * Gets the first item of the ListBoxContainer.
-     * @returns The first item in the ListBoxContainer, or null if there are no items.
-     */
-    private firstItem = (): FluentUIComponents.DropdownOption | null => {
-      return this.listbox.querySelector('fluent-option');
     }
 
     /** 
