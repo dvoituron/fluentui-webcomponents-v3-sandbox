@@ -13,6 +13,13 @@
 
   <input type="text" />
 
+  <div>
+    <button onclick="clean()">Clean</button>
+    <button onclick="replace()">Replace</button>
+    <button onclick="add()">Add Random</button>
+    <button onclick="remove()">Remove #2</button>
+  </div>
+
   <div id="my-list" multiple>
     <fluent-listbox style="box-shadow: none;">
       <fluent-option id="item1">Item 1</fluent-option>
@@ -25,15 +32,34 @@
 
   </div>
 
-<script>
+  <script>
 
-  document.getElementById("my-list").addEventListener("listboxchange", displayItems);
+    document.getElementById("my-list").addEventListener("listboxchange", displayItems);
 
-  function displayItems(e) {
-    const items = document.getElementById("items");
-    items.innerText = e.detail.selectedOptions;
-  }
-</script>
+    function displayItems(e) {
+      const items = document.getElementById("items");
+      items.innerText = e.detail.selectedOptions;
+    }
+
+    clean = () => document.querySelector('fluent-listbox').innerHTML = '';
+
+    replace = () => document.querySelector('fluent-listbox').innerHTML = `
+      <fluent-option id="item10">Item 10</fluent-option>
+      <fluent-option id="item11">Item 11</fluent-option>
+      <fluent-option id="item12">Item 12</fluent-option>
+  `;
+
+    add = () => {
+      const name = `item-${Math.floor(Math.random() * 101) + 100}`;
+      document.querySelector('fluent-listbox').innerHTML +=
+        `<fluent-option id="${name}">${name}</fluent-option>`;
+    }
+
+    remove = () => {
+      document.querySelectorAll('fluent-listbox fluent-option')[1].remove();
+    }
+
+  </script>
 
 </body>
 
