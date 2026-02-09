@@ -6,16 +6,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FluentUI Web Components</title>
   <script type="module" src="./index.ts"></script>
+  <script type="module">
+    // Initialize sortable functionality
+    import { setupSortable } from './Sortable.ts';
+    setupSortable();
+  </script>
 </head>
 
 <body>
 
-  <div style="border: 1px solid gray; display: flex; flex-direction: column;">
+  <h3>List 1</h3>
+  <div id="list1"
+       data-sortable-group="shared"
+       data-sortable-animation="200"
+       data-sortable-ghost-class="ghost-item"
+       style="border: 1px solid gray; display: flex; flex-direction: column; padding: 10px; min-height: 100px;">
     <fluent-option>Option 1</fluent-option>
     <fluent-option>Option 2</fluent-option>
-    <fluent-option>Option 3</fluent-option>
+    <fluent-option data-sortable-disabled="true">Option 3 (disabled)</fluent-option>
     <fluent-option>Option 4</fluent-option>
   </div>
+
+  <h3>List 2</h3>
+  <div id="list2"
+       data-sortable-group="shared"
+       data-sortable-animation="200"
+       data-sortable-ghost-class="ghost-item"
+       style="border: 1px solid gray; display: flex; flex-direction: column; padding: 10px; min-height: 100px;">
+    <fluent-option>Option A</fluent-option>
+    <fluent-option>Option B</fluent-option>
+    <fluent-option>Option C</fluent-option>
+    <fluent-option>Option D</fluent-option>
+  </div>
+
+  <style>
+    .ghost-item {
+      opacity: 0.4;
+      background: #f0f0f0;
+    }
+    .sortable-chosen {
+      background: #e3f2fd;
+    }
+    .sortable-drag {
+      opacity: 0.8;
+    }
+  </style>
 
 </body>
 
