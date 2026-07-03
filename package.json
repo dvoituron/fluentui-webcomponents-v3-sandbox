@@ -4,8 +4,8 @@
   "private": true,
   "dependencies": {
     "@fluentui/tokens": "^1.0.0-alpha.23",
-    "@fluentui/web-components": "^3.0.0-rc.20",
-    "@microsoft/fast-element": "^2.9.1"
+    "@fluentui/web-components": "^3.0.0",
+    "@microsoft/fast-element": "^3.0.1"
   },
   "devDependencies": {
     "vite": "^7.3.1"
